@@ -1,0 +1,545 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>SK-II - Kulit Kristalmu</title>
+  <!-- Google Fonts -->
+  <link href="https://fonts.googleapis.com/css2?family=Lato&family=Playfair+Display&display=swap" rel="stylesheet" />
+  <style>
+    /* Reset & base */
+    * {
+      box-sizing: border-box;
+    }
+    body {
+      margin: 0;
+      font-family: 'Lato', sans-serif;
+      background: #fff;
+      color: #333;
+      line-height: 1.6;
+      -webkit-font-smoothing: antialiased;
+      -moz-osx-font-smoothing: grayscale;
+    }
+    a {
+      text-decoration: none;
+      color: inherit;
+    }
+    img {
+      max-width: 100%;
+      display: block;
+    }
+    button {
+      cursor: pointer;
+      border: none;
+      font-family: inherit;
+    }
+
+    /* Colors */
+    :root {
+      --ruby-red: #9B0A0A;
+      --ruby-red-dark: #6e0707;
+      --gold: #c9a66b;
+      --white: #fff;
+      --gray-light: #f9f9f9;
+      --shadow: rgba(0,0,0,0.15);
+    }
+
+    /* Container */
+    .container {
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 0 1rem;
+    }
+
+    /* Navigation */
+    nav {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 1rem 0;
+      border-bottom: 1px solid #eee;
+      background: var(--white);
+      position: sticky;
+      top: 0;
+      z-index: 1000;
+    }
+    nav .logo {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.8rem;
+      font-weight: 700;
+      color: var(--ruby-red);
+      letter-spacing: 2px;
+    }
+    nav ul {
+      list-style: none;
+      display: flex;
+      gap: 2rem;
+      margin: 0;
+      padding: 0;
+    }
+    nav ul li a {
+      font-weight: 600;
+      color: var(--ruby-red);
+      position: relative;
+      transition: color 0.3s ease;
+    }
+    nav ul li a:hover,
+    nav ul li a:focus {
+      color: var(--ruby-red-dark);
+    }
+
+    /* Hero Section */
+    .hero {
+      background: var(--white);
+      text-align: center;
+      padding: 4rem 1rem 6rem;
+      position: relative;
+      overflow: hidden;
+    }
+    .hero img {
+      max-width: 400px;
+      margin: 0 auto 2rem;
+      opacity: 0;
+      transform: translateY(20px);
+      animation: fadeInUp 1s forwards 0.3s;
+    }
+    .hero h1 {
+      font-family: 'Playfair Display', serif;
+      font-size: 2.8rem;
+      color: var(--ruby-red);
+      margin-bottom: 0.5rem;
+      letter-spacing: 1.5px;
+    }
+    .hero p {
+      font-size: 1.2rem;
+      color: #555;
+      margin-bottom: 2rem;
+      max-width: 480px;
+      margin-left: auto;
+      margin-right: auto;
+    }
+    .btn-primary {
+      background-color: var(--ruby-red);
+      color: var(--white);
+      padding: 0.85rem 2.5rem;
+      font-weight: 700;
+      font-size: 1.1rem;
+      border-radius: 30px;
+      box-shadow: 0 4px 8px var(--shadow);
+      transition: background-color 0.3s ease, box-shadow 0.3s ease;
+      display: inline-block;
+      border: 2px solid var(--ruby-red);
+    }
+    .btn-primary:hover,
+    .btn-primary:focus {
+      background-color: var(--ruby-red-dark);
+      box-shadow: 0 6px 12px var(--shadow);
+      outline: none;
+    }
+
+    /* Video Section */
+    .video-section {
+      background: var(--gray-light);
+      padding: 4rem 1rem;
+      text-align: center;
+    }
+    .video-section h2 {
+      font-family: 'Playfair Display', serif;
+      font-size: 2.4rem;
+      color: var(--ruby-red);
+      margin-bottom: 2rem;
+    }
+    .video-wrapper {
+      max-width: 800px;
+      margin: 0 auto;
+      position: relative;
+      padding-bottom: 56.25%;
+      height: 0;
+      overflow: hidden;
+      border-radius: 12px;
+      box-shadow: 0 4px 12px var(--shadow);
+      background: #000;
+    }
+    .video-wrapper iframe {
+      position: absolute;
+      top: 0; left: 0;
+      width: 100%;
+      height: 100%;
+      border: 0;
+    }
+
+    /* Best Sellers */
+    .best-sellers {
+      padding: 4rem 1rem;
+      text-align: center;
+    }
+    .best-sellers h2 {
+      font-family: 'Playfair Display', serif;
+      font-size: 2.4rem;
+      color: var(--ruby-red);
+      margin-bottom: 3rem;
+    }
+    .products-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit,minmax(280px,1fr));
+      gap: 2.5rem;
+      max-width: 1100px;
+      margin: 0 auto;
+    }
+    .product-card {
+      background: var(--white);
+      border: 1px solid #eee;
+      border-radius: 12px;
+      padding: 1.5rem;
+      box-shadow: 0 2px 8px rgba(0,0,0,0.05);
+      opacity: 0;
+      transform: translateY(20px);
+      animation: fadeInUp 1s forwards;
+    }
+    .product-card:nth-child(1) { animation-delay: 0.2s; }
+    .product-card:nth-child(2) { animation-delay: 0.4s; }
+    .product-card:nth-child(3) { animation-delay: 0.6s; }
+    .product-card img {
+      border-radius: 8px;
+      margin-bottom: 1rem;
+      max-height: 280px;
+      object-fit: contain;
+    }
+    .product-card h3 {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.4rem;
+      color: var(--ruby-red);
+      margin-bottom: 0.5rem;
+    }
+    .product-card p {
+      font-size: 0.95rem;
+      color: #555;
+      margin-bottom: 1rem;
+      min-height: 60px;
+    }
+    .product-price {
+      font-weight: 700;
+      color: var(--ruby-red);
+      font-size: 1.1rem;
+      margin-bottom: 1rem;
+    }
+    .btn-buy {
+      background-color: transparent;
+      border: 2px solid var(--ruby-red);
+      color: var(--ruby-red);
+      padding: 0.6rem 1.8rem;
+      border-radius: 30px;
+      font-weight: 700;
+      transition: background-color 0.3s ease, color 0.3s ease, box-shadow 0.3s ease;
+      box-shadow: 0 2px 6px var(--shadow);
+      display: inline-block;
+    }
+    .btn-buy:hover,
+    .btn-buy:focus {
+      background-color: var(--ruby-red);
+      color: var(--white);
+      box-shadow: 0 6px 12px var(--shadow);
+      outline: none;
+    }
+
+    /* Categories */
+    .categories {
+      background: var(--gray-light);
+      padding: 4rem 1rem;
+      text-align: center;
+    }
+    .categories h2 {
+      font-family: 'Playfair Display', serif;
+      font-size: 2.4rem;
+      color: var(--ruby-red);
+      margin-bottom: 3rem;
+    }
+    .category-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit,minmax(280px,1fr));
+      gap: 2rem;
+      max-width: 1100px;
+      margin: 0 auto;
+    }
+    .category-card {
+      position: relative;
+      border-radius: 12px;
+      overflow: hidden;
+      cursor: pointer;
+      box-shadow: 0 4px 12px var(--shadow);
+      transition: transform 0.3s ease;
+      background: var(--white);
+    }
+    .category-card:hover,
+    .category-card:focus-within {
+      transform: scale(1.03);
+      outline: none;
+    }
+    .category-card img {
+      width: 100%;
+      height: 220px;
+      object-fit: cover;
+      display: block;
+      filter: brightness(0.85);
+      transition: filter 0.3s ease;
+    }
+    .category-card:hover img,
+    .category-card:focus-within img {
+      filter: brightness(1);
+    }
+    .category-content {
+      position: absolute;
+      bottom: 1rem;
+      left: 1rem;
+      right: 1rem;
+      color: var(--white);
+      text-shadow: 0 0 6px rgba(0,0,0,0.7);
+      font-family: 'Playfair Display', serif;
+      font-size: 1.5rem;
+      font-weight: 700;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+    .category-btn {
+      background-color: var(--gold);
+      color: var(--ruby-red);
+      padding: 0.3rem 1rem;
+      border-radius: 20px;
+      font-weight: 700;
+      font-size: 0.9rem;
+      box-shadow: 0 2px 6px rgba(0,0,0,0.3);
+      transition: background-color 0.3s ease;
+    }
+    .category-btn:hover,
+    .category-btn:focus {
+      background-color: #b08c4a;
+      outline: none;
+    }
+
+    /* Testimonial Section */
+    .testimonials {
+      padding: 4rem 1rem;
+      max-width: 900px;
+      margin: 0 auto;
+      text-align: center;
+      position: relative;
+    }
+    .testimonials h2 {
+      font-family: 'Playfair Display', serif;
+      font-size: 2.4rem;
+      color: var(--ruby-red);
+      margin-bottom: 3rem;
+    }
+    .testimonial-slider {
+      position: relative;
+      overflow: hidden;
+    }
+    .testimonial-wrapper {
+      display: flex;
+      transition: transform 0.5s ease;
+      will-change: transform;
+    }
+    .testimonial {
+      flex: 0 0 100%;
+      padding: 0 1rem;
+      box-sizing: border-box;
+    }
+    .testimonial-content {
+      background: var(--white);
+      border-radius: 12px;
+      padding: 2rem;
+      box-shadow: 0 4px 12px var(--shadow);
+      min-height: 220px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 1rem;
+    }
+    .testimonial img {
+      width: 80px;
+      height: 80px;
+      border-radius: 50%;
+      object-fit: cover;
+      border: 3px solid var(--ruby-red);
+    }
+    .testimonial p {
+      font-style: italic;
+      color: #555;
+      font-size: 1rem;
+      flex-grow: 1;
+    }
+    .testimonial-name {
+      font-weight: 700;
+      color: var(--ruby-red);
+      font-family: 'Playfair Display', serif;
+      font-size: 1.1rem;
+    }
+    /* Slider controls */
+    .testimonial-controls {
+      margin-top: 1.5rem;
+      display: flex;
+      justify-content: center;
+      gap: 1rem;
+    }
+    .testimonial-dot {
+      width: 14px;
+      height: 14px;
+      border-radius: 50%;
+      background: var(--gray-light);
+      border: 2px solid var(--ruby-red);
+      cursor: pointer;
+      transition: background-color 0.3s ease;
+    }
+    .testimonial-dot.active {
+      background: var(--ruby-red);
+    }
+
+    /* About Section */
+    .about {
+      padding: 4rem 1rem;
+      max-width: 1100px;
+      margin: 0 auto;
+      display: flex;
+      gap: 3rem;
+      align-items: center;
+      flex-wrap: wrap;
+    }
+    .about-text {
+      flex: 1 1 400px;
+    }
+    .about-text h2 {
+      font-family: 'Playfair Display', serif;
+      font-size: 2.4rem;
+      color: var(--ruby-red);
+      margin-bottom: 1rem;
+    }
+    .about-text p {
+      font-size: 1rem;
+      color: #555;
+      line-height: 1.7;
+    }
+    .about-image {
+      flex: 1 1 400px;
+      border-radius: 12px;
+      overflow: hidden;
+      box-shadow: 0 4px 12px var(--shadow);
+    }
+    .about-image img {
+      width: 100%;
+      height: auto;
+      display: block;
+      object-fit: cover;
+    }
+
+    /* CTA Section */
+    .cta {
+      background: var(--ruby-red);
+      color: var(--white);
+      text-align: center;
+      padding: 4rem 1rem;
+    }
+    .cta h2 {
+      font-family: 'Playfair Display', serif;
+      font-size: 2.8rem;
+      margin-bottom: 2rem;
+      letter-spacing: 1.5px;
+    }
+    .btn-cta {
+      background-color: transparent;
+      border: 3px solid var(--white);
+      color: var(--white);
+      padding: 1rem 3rem;
+      font-weight: 700;
+      font-size: 1.3rem;
+      border-radius: 40px;
+      box-shadow: 0 4px 12px rgba(255,255,255,0.3);
+      transition: background-color 0.3s ease, color 0.3s ease, box-shadow 0.3s ease;
+      display: inline-block;
+    }
+    .btn-cta:hover,
+    .btn-cta:focus {
+      background-color: var(--white);
+      color: var(--ruby-red);
+      box-shadow: 0 6px 16px rgba(0,0,0,0.2);
+      outline: none;
+    }
+
+    /* Footer */
+    footer {
+      background: #f5f5f5;
+      text-align: center;
+      padding: 1.5rem 1rem;
+      font-size: 0.9rem;
+      color: #777;
+      font-family: 'Lato', sans-serif;
+    }
+
+    /* Animations */
+    @keyframes fadeInUp {
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    /* Responsive */
+    @media (max-width: 768px) {
+      nav ul {
+        gap: 1rem;
+        font-size: 0.9rem;
+      }
+      .hero h1 {
+        font-size: 2rem;
+      }
+      .hero p {
+        font-size: 1rem;
+      }
+      .best-sellers h2,
+      .categories h2,
+      .testimonials h2,
+      .about-text h2,
+      .video-section h2 {
+        font-size: 1.8rem;
+      }
+      .about {
+        flex-direction: column;
+      }
+      .about-text, .about-image {
+        flex: 1 1 100%;
+      }
+      .product-card img {
+        max-height: 220px;
+      }
+      .category-card img {
+        height: 160px;
+      }
+    }
+
+  </style>
+</head>
+<body>
+
+  <!-- Navigation -->
+  <nav class="container" aria-label="Main navigation">
+    <a href="#" class="logo" aria-label="SK-II Logo">SK-II</a>
+    <ul role="menubar">
+      <li role="none"><a href="#hero" role="menuitem" tabindex="0">Home</a></li>
+      <li role="none"><a href="#produk" role="menuitem" tabindex="0">Produk</a></li>
+      <li role="none"><a href="#pitera-story" role="menuitem" tabindex="0">Pitera™ Story</a></li>
+      <li role="none"><a href="#testimoni" role="menuitem" tabindex="0">Testimoni</a></li>
+      <li role="none"><a href="#tentang-kami" role="menuitem" tabindex="0">Tentang Kami</a></li>
+      <li role="none"><a href="#hubungi-kami" role="menuitem" tabindex="0">Hubungi Kami</a></li>
+    </ul>
+  </nav>
+
+  <!-- Hero Section -->
+  <section class="hero" id="hero" aria-label="Hero section">
+    <img src="https://cdn.sanity.io/images/0vv8moc6/sk-ii/3a7a7a3a3a7a7a3a7a7a7a7a7a7a7a7a7a7a7a7a.png?w=400" alt="Botol Facial Treatment Essence SK-II" loading="lazy" />
+    <h1>Kulit Kristalmu, Seni dari Pitera™</h1>
+    <p>Rasakan transformasi alami dengan esensi ikonik SK-II.</p>
+    <button class="btn-primary" id="btnPelajariPitera" aria-controls="video-section" aria-expanded="false">Pelajari Pitera™</button>
+  </section>
+
+  <!-- Video Section -->
+ 
